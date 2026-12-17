@@ -1,0 +1,57 @@
+{
+  "scenarios": [
+    {
+      "id": "A",
+      "market": "neutral",
+      "road": "high",
+      "price": 32,
+      "ratio": 0.75
+    },
+    {
+      "id": "B",
+      "market": "neutral",
+      "road": "high",
+      "price": 32.01,
+      "ratio": 0.75
+    },
+    {
+      "id": "C",
+      "market": "neutral",
+      "road": "high",
+      "price": 32.01,
+      "ratio": 0
+    },
+    {
+      "id": "D",
+      "market": "cautious",
+      "road": "high",
+      "price": 32,
+      "ratio": 0.64
+    },
+    {
+      "id": "E",
+      "market": "cautious",
+      "road": "high",
+      "price": 32,
+      "ratio": 0.74
+    }
+  ],
+  "filing": {
+    "issuer": "三态股份 301558",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-09-27/1217961751.PDF#page=22",
+    "priceFen": 733,
+    "shares": 118460000,
+    "online": {
+      "assigned": 46199000,
+      "paid": 45905653,
+      "abandoned": 293347
+    },
+    "offline": {
+      "assigned": 72261000,
+      "paid": 72257350,
+      "abandoned": 3650
+    },
+    "underwritten": 296997,
+    "amountFen": 217698801
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "IPO 配售复核"
+  short_description: "比较游戏中的发行方案，核对资金、股数以及真实案例的弃购余额"
+  default_prompt: "请用 $ipo-allocation-review 核对不同报价的承销资金占用，并与公开交易的弃购数据对照。"
