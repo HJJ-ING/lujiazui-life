@@ -15,7 +15,7 @@ test('中性、密集路演、30 元基准方案',()=>{
   const x=run()
   assert.equal(x.inst,3200);eq(x.multiple,2.55867265)
   assert.equal(x.net,742000000);eq(x.first,.0091527247)
-  assert.equal(score(x).total,84.96);assert.equal(score(x).grade,'A')
+  assert.equal(score(x).grade,'退回重拟');assert.equal(score(x).eligible,false);eq(score(x).total,49.23)
 })
 for(const market of Object.keys(markets))test(market+' 市场各档路演的机构需求单调不增，输入相同结果相同',()=>{
   for(const road of Object.keys(roadshows)){
@@ -47,7 +47,7 @@ test('无实际获配时机构比与分数均有限',()=>{
   const x=run({price:48,ratio:1});assert.equal(x.actual,0);assert.equal(x.placed,0)
   assert.equal(x.take,2500);assert.equal(score(x).values[3],0);assert.ok(Number.isFinite(score(x).total))
 })
-test('10% 包销不触发硬扣分，结构得分不能通过减少散户获配提高',()=>{
+test('10% 包销边界标志与连续扣分，结构得分不能通过减少散户获配提高',()=>{
   const at=r=>score(run({market:'cautious',price:32,ratio:r}))
   assert.equal(at(.74).rules[1],false);assert.equal(at(.75).rules[1],true)
   assert.ok(at(.74).total<at(.64).total)
@@ -66,13 +66,13 @@ test('拒绝越界、空值、非数字和非法枚举',()=>{
   assert.ok(run({market:'toString'}).error)
 })
 test('认购分节点及两侧连续',()=>{
-  for(const [m,v] of [[1,0],[3,20],[5,20],[10,12],[20,0]]){
+  for(const [m,v] of [[1,0],[1.5,20],[3,20],[5,20],[10,12],[20,0]]){
     eq(coverage(m),v)
-    for(const k of [-.001,.001])eq(coverage(m+k),v,.010001)
+    for(const k of [-.0001,.0001])eq(coverage(m+k),v,.010001)
   }
 })
 test('定价、占比、首日得分的分段衔接',()=>{
-  for(const [fn,limits] of [[accuracy,[.05,.15,.3]],[balance,[.70,.85]],[dayScore,[0,.1,.3,.5,.8]]]){
+  for(const [fn,limits] of [[accuracy,[.05,.15,.3]],[balance,[.70,.85]],[dayScore,[-.20,-.05,0,.05,.20]]]){
     for(const point of limits)eq(fn(point-1e-9),fn(point+1e-9),1e-6)
   }
 })
@@ -104,7 +104,7 @@ test('五阶段任务拦截越级、重复交流、允许交换尽调顺序',()=
     assert.equal(objective(g,true),seq[1])
     complete(g,seq[1]);assert.equal(g.stage,3)
     complete(g,'desk');complete(g,'desk');assert.equal(g.stage,4)
-    complete(g,'book');complete(g,'boss');assert.equal(g.done,true)
+    g.price=32;complete(g,'book');complete(g,'boss');assert.equal(g.done,true)
   }
 })
 test('第二轮交谈按照最新价格变化',()=>{

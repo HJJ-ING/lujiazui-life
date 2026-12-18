@@ -1,1 +1,1 @@
-{"name":"lujiazui-life","version":"6.0.0","private":true,"type":"module","scripts":{"test":"node --test","serve":"python -m http.server 8000 --bind 127.0.0.1"}}
+{"name":"lujiazui-life","version":"6.1.0","private":true,"type":"module","scripts":{"test":"node --test","serve":"python -m http.server 8000 --bind 127.0.0.1"}}

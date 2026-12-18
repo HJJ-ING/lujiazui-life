@@ -159,7 +159,13 @@ function home(){
 function start(restore=false){
  const data=restore?load():null
  fade(()=>{
-   if(data){game=data.game;life=data.life}
+   if(data){
+     game=data.game;life=data.life
+     if(game.edition!==61&&!game.done){
+       if(game.stage===5)game.stage=4
+       game.edition=61;game.payRate=100
+     }
+   }
    else{game=fresh(game.market);life=createLife()}
    close();playing=true;show($('#cover'),false);show($('#hud'),true);resize()
    arrive(data?.room||'street',data?.x,data?.z,data?.yaw)
@@ -191,7 +197,7 @@ function finishAction(id){
   game.reward=pay(1800,points)
   const growth=train(life,'ipo',points,{topic:'IPO · 订单与配售',note:'先核对每一档限价对应的有效订单，再看分配结构。总量充足时，分组错配仍可能留下包销余额。'})
   game.merits=growth
-  audio.one('reward',.8);award(life,'ipo','IPO · '+markets[game.market].name+'市场',game.reward,points,'发行价 '+game.price+' 元，机构预留 '+Math.round(game.ratio*100)+'%。')
+  audio.one('reward',.8);award(life,'ipo','IPO · '+markets[game.market].name+'市场',game.reward,points,'发行价 '+game.price+' 元，机构预留 '+Math.round(game.ratio*100)+'%，缴款率 '+game.payRate+'%，包销试算 '+(priceIPO(game).funding/1e4).toFixed(2)+' 万元。')
  }
  close()
  if(game.done&&id==='boss')review(game)
@@ -311,6 +317,7 @@ function interact(){
    if(game.stage<(id==='book'?4:3))return modal(head('ACCESS   /   '+spots[id][2],'先完成上一项任务')+'<p>请先前往'+spots[objective(game,true)][2]+'。</p>')
    return openTerminal(game,id==='book',patch=>{Object.assign(game,patch);finishAction(id)},x=>{zone.update(x,true,true);redraw=true})
  }
+ if(id==='boss'&&game.done)return review(game)
  const [name,line,ok]=talk(id,game,priceIPO(game))
  interactAction=()=>finishAction(id)
  modal(head(spots[id][2],name)+'<p>'+line+'</p><button class="primary" data-act="accept">'+ok+'　→</button>','chat')

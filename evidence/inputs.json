@@ -1,39 +1,95 @@
 {
   "scenarios": [
     {
-      "id": "A",
+      "id": "limit",
       "market": "neutral",
       "road": "high",
       "price": 32,
       "ratio": 0.75
     },
     {
-      "id": "B",
+      "id": "above",
       "market": "neutral",
       "road": "high",
       "price": 32.01,
       "ratio": 0.75
     },
     {
-      "id": "C",
+      "id": "retail",
       "market": "neutral",
       "road": "high",
       "price": 32.01,
       "ratio": 0
     },
     {
-      "id": "D",
+      "id": "cautious64",
       "market": "cautious",
       "road": "high",
       "price": 32,
       "ratio": 0.64
     },
     {
-      "id": "E",
+      "id": "cautious74",
       "market": "cautious",
       "road": "high",
       "price": 32,
       "ratio": 0.74
+    },
+    {
+      "id": "under",
+      "price": 28,
+      "ratio": 0.75,
+      "payRate": 100,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "abandon",
+      "price": 32,
+      "ratio": 0.75,
+      "payRate": 90,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "cash",
+      "price": 36,
+      "ratio": 0.3,
+      "payRate": 100,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "at70",
+      "price": 32,
+      "ratio": 0.75,
+      "payRate": 70,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "below70",
+      "price": 32,
+      "ratio": 0.75,
+      "payRate": 69,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "quarter",
+      "price": 32.01,
+      "ratio": 0.25,
+      "payRate": 100,
+      "road": "high",
+      "market": "neutral"
+    },
+    {
+      "id": "all",
+      "price": 32.01,
+      "ratio": 1,
+      "payRate": 100,
+      "road": "high",
+      "market": "neutral"
     }
   ],
   "filing": {
